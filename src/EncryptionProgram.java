@@ -27,7 +27,12 @@ public class EncryptionProgram {
         while (true){
             System.out.println("What do you want to do?");
             System.out.println("(N)ewkey,(G)etKey,(E)ncrypt,(D)ecrypt,(Q)uit");
-            char response = Character.toUpperCase(scanner.nextLine().charAt(0));
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                System.out.println("Please type one of N, G, E, D or Q.");
+                continue;
+            }
+            char response = Character.toUpperCase(input.charAt(0));
 
             switch (response) {
                 case 'N':
